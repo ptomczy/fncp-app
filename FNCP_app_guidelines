@@ -1,0 +1,20 @@
+This application shall allow to store spendings of every day. Each spending shall have its heading and the amount. The application shall allow to input heading in one of two ways: simply by entering the text or by selecting from predefined values. The user shall have the possibility to edit the set of predefined values: to add new items and to remove items that are already on that list.
+The application shall assign current date to each spending.
+The application shall allow to display the list of spendings of a selected day. The user shall have the possiblity to edit each spending by selecting it on the list. Like at creating a new one, the heading and the amount spent could be edited.
+The application shall allow to export data to .csv. The user shall have the possibility to define the range for data that shall be exported. The range shall be set in one of two ways: simply by choosing "Current month" or to define the range with two date controls: one for the start date and another one for the end date.
+
+Predefined values for heading (intilal set):
+- zakupy
+- benzyna
+- Agnieszka
+- czynsz
+- księgowa
+- prąd
+- komórka
+- parking
+
+The amount of spending shall be input in polish zloty (PLN).
+
+The application shall be written in Angular 2+ (not AnuglarJS) and the backend shall be written in ExpressJS. The database can be a SQL one but NoSQL one is allowed too. It is your choice.
+
+The application shall be a web application but as well a mobile version installed via app store (Android) shall be available too. The name of that application shall be FNCP.

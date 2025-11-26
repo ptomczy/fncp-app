@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+*.env.local
+
+# Build outputs
+dist/
+build/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Angular
+.angular/
+
+# Database files
+*.db
+*.db-journal
+
+# CRITICAL: Keystore files (Never commit these!)
+*.keystore
+*.jks
+key.properties
+**/key.properties
+
+# Android build outputs
+*.apk
+*.aab
+local.properties
+.gradle/

@@ -1,0 +1,152 @@
+<div class="spendings-container">
+  <header class="header">
+    <h1>FNCP - Spending Tracker</h1>
+    <div class="header-actions">
+      <button class="btn btn-secondary" (click)="goToHeadingsManager()">Manage Headings</button>
+      <button class="btn btn-secondary" (click)="goToExport()" *ngIf="isWeb">Export</button>
+      <button class="btn btn-logout" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="content">
+    <!-- Spending Form -->
+    <div class="form-section">
+      <h2>{{ editingSpending ? 'Edit Spending' : 'Add New Spending' }}</h2>
+
+      <form [formGroup]="spendingForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label>Heading Type</label>
+          <div class="toggle-group">
+            <button
+              type="button"
+              class="toggle-btn"
+              [class.active]="!useCustomHeading"
+              (click)="!useCustomHeading || toggleHeadingMode()"
+            >
+              Predefined
+            </button>
+            <button
+              type="button"
+              class="toggle-btn"
+              [class.active]="useCustomHeading"
+              (click)="useCustomHeading || toggleHeadingMode()"
+            >
+              Custom
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group" *ngIf="!useCustomHeading">
+          <label for="heading">Select Heading</label>
+          <select id="heading" formControlName="heading" class="form-control">
+            <option value="">-- Select heading --</option>
+            <option *ngFor="let heading of predefinedHeadings" [value]="heading.heading">
+              {{ heading.heading }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group" *ngIf="useCustomHeading">
+          <label for="customHeading">Custom Heading</label>
+          <input
+            type="text"
+            id="customHeading"
+            formControlName="customHeading"
+            class="form-control"
+            placeholder="Enter custom heading"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="amount">Amount (PLN)</label>
+          <input
+            type="number"
+            id="amount"
+            formControlName="amount"
+            class="form-control"
+            placeholder="0.00"
+            step="0.01"
+            min="0"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="date">Date</label>
+          <input
+            type="date"
+            id="date"
+            formControlName="date"
+            class="form-control"
+          />
+        </div>
+
+        <div class="error-message" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </div>
+
+        <div class="success-message" *ngIf="successMessage">
+          {{ successMessage }}
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" [disabled]="loading">
+            {{ loading ? 'Saving...' : (editingSpending ? 'Update' : 'Add Spending') }}
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="resetForm()"
+            *ngIf="editingSpending"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Spendings List -->
+    <div class="list-section">
+      <div class="list-header">
+        <h2>Spendings</h2>
+        <div class="date-selector">
+          <label for="selectedDate">Date:</label>
+          <input
+            type="date"
+            id="selectedDate"
+            [value]="selectedDate"
+            (change)="onDateChange($event)"
+            class="form-control"
+          />
+        </div>
+      </div>
+
+      <div *ngIf="loading" class="loading">Loading...</div>
+
+      <div *ngIf="!loading && spendings.length === 0" class="empty-message">
+        No spendings for this date.
+      </div>
+
+      <div *ngIf="!loading && spendings.length > 0" class="spendings-list">
+        <div class="spending-item" *ngFor="let spending of spendings">
+          <div class="spending-info">
+            <div class="spending-heading">{{ spending.heading }}</div>
+            <div class="spending-amount">{{ spending.amount }} PLN</div>
+          </div>
+          <div class="spending-actions">
+            <button class="btn-icon btn-edit" (click)="editSpending(spending)" title="Edit">
+              ✏️
+            </button>
+            <button class="btn-icon btn-delete" (click)="deleteSpending(spending.id)" title="Delete">
+              🗑️
+            </button>
+          </div>
+        </div>
+
+        <div class="total-section">
+          <strong>Total:</strong>
+          <strong>{{ getTotalForDate() | number:'1.2-2' }} PLN</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
